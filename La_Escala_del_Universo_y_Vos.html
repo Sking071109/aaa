@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>La Escala del Universo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-space: #03050c;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-space);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #f8fafc;
+        }
+
+        .font-mono-tech {
+            font-family: 'Space Mono', monospace;
+        }
+
+        .font-romantic {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-space);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #f8fafc;
+        }
+
+        .font-mono-tech {
+            font-family: 'Space Mono', monospace;
+        }
+
+        .font-romantic {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Fondo espacial profundo con nebulosas ambientales sutiles */
+        .nebula-bg {
+            position: fixed;
+            inset: 0;
+            background: 
+                radial-gradient(circle at 22% 28%, rgba(56, 189, 248, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 78% 72%, rgba(139, 92, 246, 0.09) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.55) 0%, #03050c 100%);
+            z-index: 0;
+            transition: background 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .nebula-bg.romantic-mode {
+            background: 
+                radial-gradient(circle at 58% 44%, rgba(244, 63, 94, 0.25) 0%, transparent 58%),
+                radial-gradient(circle at 25% 75%, rgba(219, 39, 119, 0.16) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(251, 191, 36, 0.12) 0%, transparent 45%),
+                #060208;
+        }
+
+        /* Escenario principal centrado */
+        #stage {
+            position: fixed;
+            inset: 0;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        /* Latido orgánico del corazón final */
+        @keyframes heartbeat {
+            0%, 100% { 
+                transform: scale(1); 
+                filter: drop-shadow(0 0 38px rgba(244, 63, 94, 0.72)) drop-shadow(0 0 80px rgba(251, 113, 133, 0.35)); 
+            }
+            14% { 
+                transform: scale(1.065); 
+                filter: drop-shadow(0 0 56px rgba(244, 63, 94, 0.92)) drop-shadow(0 0 110px rgba(251, 191, 36, 0.45)); 
+            }
+            28% { 
+                transform: scale(1.015); 
+                filter: drop-shadow(0 0 42px rgba(244, 63, 94, 0.78)); 
+            }
+            42% { 
+                transform: scale(1.085); 
+                filter: drop-shadow(0 0 68px rgba(251, 113, 133, 0.98)) drop-shadow(0 0 120px rgba(244, 63, 94, 0.55)); 
+            }
+            70% { 
+                transform: scale(1); 
+                filter: drop-shadow(0 0 38px rgba(244, 63, 94, 0.72)); 
+            }
+        }
+
+        .heart-pulse {
+            animation: heartbeat 2.4s infinite ease-in-out;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .spin-slow {
+            animation: spinSlow 65s linear infinite;
+        }
+
+        /* Deslizador (range slider) con alto contraste */
+        input[type=range] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            height: 24px;
+        }
+
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 18px;
+            width: 18px;
+            border-radius: 50%;
+            background: #38bdf8;
+            border: 2px solid #f8fafc;
+            box-shadow: 0 0 14px rgba(56, 189, 248, 0.95);
+            cursor: pointer;
+            margin-top: -7px;
+            transition: transform 0.15s ease, background-color 0.3s ease;
+        }
+
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.22);
+        }
+
+        input[type=range].romantic-slider::-webkit-slider-thumb {
+            background: #f43f5e;
+            border-color: #ffe4e6;
+            box-shadow: 0 0 16px rgba(244, 63, 94, 0.95);
+        }
+
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 4px;
+            cursor: pointer;
+            background: rgba(255, 255, 255, 0.24);
+            border-radius: 999px;
+        }
+
+        /* Paneles Glassmorphism oscuros de alta legibilidad sobre cualquier fondo brillante */
+        .glass-panel {
+            background: rgba(6, 10, 22, 0.78);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 38px rgba(0, 0, 0, 0.65);
+        }
+
+        .glass-panel-romantic {
+            background: rgba(20, 6, 14, 0.82);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(251, 113, 133, 0.28);
+            box-shadow: 0 12px 42px rgba(0, 0, 0, 0.75);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fondo espacial y campo de estrellas/partículas en Canvas -->
+    <div id="nebulaBg" class="nebula-bg"></div>
+    <canvas id="starfield" class="fixed inset-0 z-[1] pointer-events-none"></canvas>
+
+    <!-- Barra Superior: Progreso, Escala y Botón de Audio Ambiental -->
+    <header class="fixed top-0 left-0 right-0 z-30 p-3 sm:p-5 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+        
+        <!-- Indicador de etapa -->
+        <div class="glass-panel px-3.5 py-2 rounded-2xl flex items-center gap-2.5 pointer-events-auto">
+            <span id="stageDot" class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse shrink-0"></span>
+            <span class="text-[11px] sm:text-xs tracking-widest uppercase text-slate-200 font-semibold">Escala Cósmica</span>
+            <span id="stepCounter" class="text-[11px] sm:text-xs font-mono-tech text-sky-300 bg-slate-900/90 px-2 py-0.5 rounded-lg border border-sky-400/30">
+                1 / 15
+            </span>
+        </div>
+
+        <!-- Controles derechos: Tamaño actual + Botón de audio espacial -->
+        <div class="flex items-center gap-2 pointer-events-auto ml-auto sm:ml-0">
+            <div id="scaleReadoutBox" class="glass-panel px-3.5 py-1.5 sm:py-2 rounded-2xl text-right transition-all duration-500">
+                <div class="text-[9px] sm:text-[10px] uppercase tracking-widest text-slate-300 font-medium">Tamaño / Distancia</div>
+                <div id="scaleValue" class="font-mono-tech text-xs sm:text-sm font-bold text-sky-300">0,5 milímetros</div>
+            </div>
+
+            <button id="audioToggleBtn" aria-label="Activar o silenciar música ambiental" title="Sonido ambiental espacial"
+                class="glass-panel p-2.5 sm:p-3 rounded-2xl text-slate-200 hover:text-white hover:border-sky-400/40 active:scale-95 transition flex items-center justify-center">
+                <!-- Icono silenciado por defecto -->
+                <svg id="audioIconOff" class="w-5 h-5 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+                </svg>
+                <!-- Icono activo -->
+                <svg id="audioIconOn" class="w-5 h-5 text-sky-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- Escenario Central de Visualización Cósmica Proporcional en Canvas -->
+    <main id="stage">
+        <canvas id="scaleCanvas" class="w-full h-full block"></canvas>
+    </main>
+
+    <!-- Gran Final Sorpresa: Composición en dos columnas despejadas (Izquierda: Universo Observable | Derecha: Corazón Gigante) -->
+    <div id="finaleOverlay" class="fixed inset-x-0 top-14 bottom-44 sm:top-16 sm:bottom-48 z-20 pointer-events-none opacity-0 transition-opacity duration-700 flex items-center justify-center px-3 sm:px-8">
+        <div class="w-full max-w-5xl h-full flex flex-row items-center justify-between gap-2 sm:gap-6">
+            
+            <!-- Columna Izquierda (~34%): Todo el Universo Observable reducido a un punto luminoso despejado -->
+            <div id="miniUniversePinpoint" class="w-[36%] sm:w-[32%] flex flex-col items-center justify-center text-center shrink-0 z-10">
+                <div class="relative flex items-center justify-center my-1">
+                    <span class="absolute w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-indigo-400/25 animate-ping"></span>
+                    <span class="absolute w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-amber-300/25 blur-[2px]"></span>
+                    <span class="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full bg-white shadow-[0_0_16px_#c7d2fe,0_0_30px_#818cf8] border border-indigo-200"></span>
+                </div>
+
+                <!-- Línea guía vertical hacia la tarjeta de identificación -->
+                <div class="w-px h-3 sm:h-4 bg-gradient-to-b from-indigo-300/80 to-indigo-400/20"></div>
+
+                <!-- Etiqueta nítida del Universo Observable -->
+                <div class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-slate-950/90 border border-indigo-400/45 shadow-[0_8px_24px_rgba(0,0,0,0.85)] backdrop-blur-md max-w-[140px] sm:max-w-[210px]">
+                    <div class="text-[10px] sm:text-xs font-semibold text-indigo-100 leading-tight">
+                        Universo Observable
+                    </div>
+                    <div class="text-[9px] sm:text-[10px] text-indigo-300 font-mono-tech mt-0.5 leading-tight">
+                        93.000 mill. años luz
+                    </div>
+                </div>
+
+                <!-- Conector horizontal de comparación hacia el corazón -->
+                <div class="mt-2.5 flex items-center gap-1.5 text-[10px] sm:text-xs font-semibold text-rose-200/95 bg-rose-950/75 border border-rose-400/35 px-2.5 py-1 rounded-full shadow-lg">
+                    <span>∞× más grande</span>
+                    <svg class="w-3.5 h-3.5 text-rose-300 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Columna Derecha (~64%): Corazón gigante volumétrico con tipografía editorial limpia -->
+            <div class="w-[64%] sm:w-[68%] flex flex-col items-center justify-center relative">
+                <div class="relative flex items-center justify-center">
+                    <svg viewBox="0 0 360 325" class="w-[215px] h-[194px] xs:w-[245px] xs:h-[221px] sm:w-[370px] sm:h-[334px] md:w-[410px] md:h-[370px] heart-pulse">
+                        <defs>
+                            <radialGradient id="heart3D" cx="35%" cy="28%" r="72%">
+                                <stop offset="0%" stop-color="#ffe4e6"/>
+                                <stop offset="20%" stop-color="#fb7185"/>
+                                <stop offset="56%" stop-color="#e11d48"/>
+                                <stop offset="88%" stop-color="#9f1239"/>
+                                <stop offset="100%" stop-color="#4c0519"/>
+                            </radialGradient>
+                            <radialGradient id="heartRim" cx="68%" cy="75%" r="55%">
+                                <stop offset="0%" stop-color="rgba(253, 224, 71, 0.32)"/>
+                                <stop offset="100%" stop-color="transparent"/>
+                            </radialGradient>
+                        </defs>
+                        <path d="M180 296 C180 296 26 198 26 98 C26 48 66 14 112 14 C142 14 168 30 180 54 C192 30 218 14 248 14 C294 14 334 48 334 98 C334 198 180 296 180 296 Z" 
+                              fill="url(#heart3D)" stroke="rgba(255, 228, 230, 0.55)" stroke-width="2"/>
+                        <path d="M180 296 C180 296 26 198 26 98 C26 48 66 14 112 14 C142 14 168 30 180 54 C192 30 218 14 248 14 C294 14 334 48 334 98 C334 198 180 296 180 296 Z" 
+                              fill="url(#heartRim)"/>
+                        <path d="M72 68 C82 46 104 36 124 41" fill="none" stroke="rgba(255,255,255,0.62)" stroke-width="5.5" stroke-linecap="round"/>
+                        <circle cx="64" cy="84" r="3" fill="rgba(255,255,255,0.62)"/>
+                    </svg>
+
+                    <!-- Texto principal centrado dentro del corazón con Playfair Display Italic de alta legibilidad -->
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center px-6 sm:px-12 pb-4 sm:pb-6 pointer-events-none">
+                        <span class="font-romantic text-xl sm:text-3xl md:text-4xl font-bold text-white tracking-normal leading-tight drop-shadow-[0_3px_12px_rgba(60,4,20,0.95)]">
+                            Mi amor por vos
+                        </span>
+                        <span class="mt-1.5 sm:mt-2 text-[10px] sm:text-xs font-medium text-rose-50/95 max-w-[145px] sm:max-w-[235px] leading-snug drop-shadow-[0_2px_8px_rgba(45,2,14,0.95)]">
+                            Infinitamente más grande que todo lo que existe
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Panel Inferior: Comparación de Tamaño, Narrativa, Deslizador y Controles -->
+    <footer class="fixed bottom-0 left-0 right-0 z-30 p-3 sm:p-5 flex flex-col items-center gap-2.5 pointer-events-none">
+        
+        <!-- Tarjeta Narrativa con insignia de comparación explícita -->
+        <div id="infoCard" class="glass-panel w-full max-w-2xl rounded-3xl p-4 sm:px-6 sm:py-4 text-center transition-all duration-500 pointer-events-auto">
+            <div class="flex flex-wrap items-center justify-center gap-2 mb-1.5">
+                <h1 id="entityTitle" class="text-lg sm:text-2xl font-bold tracking-tight text-white">
+                    Grano de arena
+                </h1>
+                <span id="ratioBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/35">
+                    Punto de partida · 0,5 mm
+                </span>
+            </div>
+            <p id="entityDesc" class="text-xs sm:text-sm text-slate-200 leading-relaxed max-w-xl mx-auto">
+                Apenas medio milímetro de ancho en la palma de tu mano. Nuestro punto de partida para escalar todo el cosmos paso a paso.
+            </p>
+        </div>
+
+        <!-- Barra de Navegación Interactiva -->
+        <div id="navBar" class="glass-panel w-full max-w-2xl rounded-2xl p-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-4 pointer-events-auto">
+            <button id="prevBtn" aria-label="Etapa anterior"
+                class="px-3 py-2 sm:px-4 sm:py-2 rounded-xl bg-white/10 hover:bg-white/20 active:scale-95 disabled:opacity-30 disabled:pointer-events-none text-white text-xs sm:text-sm font-medium flex items-center gap-1.5 transition shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+                <span class="hidden sm:inline">Anterior</span>
+            </button>
+
+            <div class="flex-1 flex flex-col items-center min-w-0">
+                <input id="scaleSlider" type="range" min="0" max="14" step="0.01" value="0" class="w-full" aria-label="Control de escala cósmica">
+                <span id="hintText" class="text-[10px] sm:text-[11px] text-slate-300 truncate max-w-full mt-0.5">
+                    Cada paso aumenta la escala y conserva la referencia anterior a la izquierda
+                </span>
+            </div>
+
+            <button id="nextBtn" aria-label="Siguiente etapa"
+                class="px-3.5 py-2 sm:px-5 sm:py-2 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-sky-500/30 transition shrink-0">
+                <span id="nextBtnLabel">Siguiente</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * 15 Etapas en orden estrictamente ascendente de tamaño físico real (en metros).
+         * En cada etapa (1 a 13) se dibuja el objeto anterior a la izquierda a su escala proporcional real
+         * junto al objeto nuevo en el centro-derecha para visualizar el salto de magnitud.
+         */
+        const STAGES = [
+            {
+                id: 'sand',
+                title: 'Grano de arena',
+                meters: 0.0005,
+                scaleText: '0,5 milímetros',
+                ratioBadge: 'Punto de partida · 0,5 mm',
+                desc: 'Apenas medio milímetro de diámetro en la palma de una mano. Desde este punto diminuto empezamos a medir todo el universo.'
+            },
+            {
+                id: 'human',
+                title: 'Una persona',
+                meters: 1.75,
+                scaleText: '1,75 metros',
+                ratioBadge: '3.500× más grande que un grano de arena',
+                desc: 'Nosotros mirando el cielo estrellado. A la izquierda, ese grano de arena de 0,5 mm ya es casi imperceptible a nuestra escala.'
+            },
+            {
+                id: 'everest',
+                title: 'Monte Everest',
+                meters: 8849,
+                scaleText: '8.849 metros',
+                ratioBadge: '5.056× más alto que una persona',
+                desc: 'La montaña más alta sobre el nivel del mar. Necesitarías apilar más de cinco mil personas una encima de otra para alcanzar su cumbre.'
+            },
+            {
+                id: 'moon',
+                title: 'La Luna',
+                meters: 3474800,
+                scaleText: '3.474 kilómetros',
+                ratioBadge: '392× más grande que el Monte Everest',
+                desc: 'Nuestro satélite natural. A su lado, el imponente Monte Everest apenas sería una rugosidad microscópica sobre la superficie.'
+            },
+            {
+                id: 'earth',
+                title: 'La Tierra',
+                meters: 12742000,
+                scaleText: '12.742 kilómetros',
+                ratioBadge: '3,67× más ancha que la Luna',
+                desc: 'Nuestro hogar azul. Aquí se ve claramente la proporción real entre la Luna (izquierda) y la Tierra (derecha).'
+            },
+            {
+                id: 'jupiter',
+                title: 'Planeta Júpiter',
+                meters: 139820000,
+                scaleText: '139.820 kilómetros',
+                ratioBadge: '11× más ancho que la Tierra',
+                desc: 'El gigante del Sistema Solar. Dentro de Júpiter cabrían más de 1.300 planetas Tierra; incluso su Gran Mancha Roja supera el tamaño de nuestro mundo.'
+            },
+            {
+                id: 'moon_dist',
+                title: 'Distancia Tierra – Luna',
+                meters: 384400000,
+                scaleText: '384.400 kilómetros',
+                ratioBadge: '2,75× más extensa que Júpiter',
+                desc: 'El vacío entre la Tierra y la Luna es tan vasto que Júpiter (izquierda) y todos los demás planetas del Sistema Solar caben holgadamente en ese espacio.'
+            },
+            {
+                id: 'sun',
+                title: 'El Sol',
+                meters: 1392700000,
+                scaleText: '1.392.700 kilómetros',
+                ratioBadge: '3,62× más ancho que la distancia Tierra–Luna',
+                desc: 'Nuestra estrella. Su diámetro es casi cuatro veces mayor que toda la distancia que separa a la Tierra de la Luna.'
+            },
+            {
+                id: 'uy_scuti',
+                title: 'Estrella UY Scuti',
+                meters: 2376000000000,
+                scaleText: '2.376 millones de km',
+                ratioBadge: '1.700× más ancha que nuestro Sol',
+                desc: 'Una hipergigante roja colosal. A su lado, nuestro Sol (a la izquierda) queda reducido a una chispa diminuta.'
+            },
+            {
+                id: 'ton618',
+                title: 'Agujero Negro TON 618',
+                meters: 390000000000000,
+                scaleText: '390.000 millones de km',
+                ratioBadge: '164× más grande que UY Scuti',
+                desc: 'Uno de los agujeros negros supermasivos más grandes conocidos. Su horizonte de eventos tragaría decenas de sistemas solares completos.'
+            },
+            {
+                id: 'orion_nebula',
+                title: 'Nebulosa de Orión',
+                meters: 2.27e17,
+                scaleText: '24 años luz',
+                ratioBadge: '580× más extensa que TON 618',
+                desc: 'Una guardería estelar brillante donde nacen miles de soles. La luz tarda veinticuatro años viajando sin pausa para cruzarla.'
+            },
+            {
+                id: 'milky_way',
+                title: 'La Vía Láctea',
+                meters: 1.0e21,
+                scaleText: '105.700 años luz',
+                ratioBadge: '4.400× más grande que la Nebulosa de Orión',
+                desc: 'Nuestra galaxia espiral: un remolino majestuoso de más de 200.000 millones de estrellas donde la Nebulosa de Orión es apenas un punto luminoso.'
+            },
+            {
+                id: 'ic1101',
+                title: 'Galaxia Gigante IC 1101',
+                meters: 5.68e22,
+                scaleText: '6 millones de años luz',
+                ratioBadge: '56× más extensa que la Vía Láctea',
+                desc: 'Una galaxia elíptica supergigante con cien billones de estrellas. Nuestra Vía Láctea entera (a la izquierda) parece una mota a su lado.'
+            },
+            {
+                id: 'observable_universe',
+                title: 'El Universo Observable',
+                meters: 8.8e26,
+                scaleText: '93.000 millones de años luz',
+                ratioBadge: '15.500× más grande que IC 1101',
+                desc: 'La esfera completa de todo lo que podemos observar: cientos de miles de millones de galaxias tejidas en una red cósmica infinita...'
+            },
+            {
+                id: 'love_climax',
+                title: 'Mi amor por vos',
+                meters: 1e30,
+                scaleText: 'Más grande que todo el universo',
+                ratioBadge: '∞ Infinitamente mayor que todo el cosmos',
+                isRomantic: true,
+                desc: 'Ni juntando cada galaxia, cada estrella y todo el universo observable completo alcanzaría para medir lo inmenso que es mi amor por vos.'
+            }
+        ];
+
+        // Referencias DOM
+        const slider = document.getElementById('scaleSlider');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const nextBtnLabel = document.getElementById('nextBtnLabel');
+        const entityTitle = document.getElementById('entityTitle');
+        const ratioBadge = document.getElementById('ratioBadge');
+        const entityDesc = document.getElementById('entityDesc');
+        const scaleValue = document.getElementById('scaleValue');
+        const stepCounter = document.getElementById('stepCounter');
+        const stageDot = document.getElementById('stageDot');
+        const nebulaBg = document.getElementById('nebulaBg');
+        const infoCard = document.getElementById('infoCard');
+        const navBar = document.getElementById('navBar');
+        const scaleReadoutBox = document.getElementById('scaleReadoutBox');
+        const finaleOverlay = document.getElementById('finaleOverlay');
+        const hintText = document.getElementById('hintText');
+
+        const scaleCanvas = document.getElementById('scaleCanvas');
+        const sctx = scaleCanvas.getContext('2d');
+
+        let currentProgress = 0;
+        let targetProgress = 0;
+        const maxIndex = STAGES.length - 1;
+        let lastActiveIdx = -1;
+
+        /**
+         * Actualiza los textos, insignias de comparación y estilos de la interfaz
+         */
+        function updateHUD(progress) {
+            const idx = Math.round(progress);
+            const stageData = STAGES[idx];
+
+            // Mostrar/ocultar el gran final romántico
+            if (progress > maxIndex - 0.45) {
+                const factor = Math.min(1, (progress - (maxIndex - 0.45)) / 0.45);
+                finaleOverlay.style.opacity = factor.toFixed(2);
+                scaleCanvas.style.opacity = (1 - factor * 0.85).toFixed(2);
+            } else {
+                finaleOverlay.style.opacity = '0';
+                scaleCanvas.style.opacity = '1';
+            }
+
+            if (idx === lastActiveIdx) return;
+            lastActiveIdx = idx;
+
+            entityTitle.textContent = stageData.title;
+            ratioBadge.textContent = stageData.ratioBadge;
+            entityDesc.textContent = stageData.desc;
+            scaleValue.textContent = stageData.scaleText;
+            stepCounter.textContent = `${idx + 1} / ${STAGES.length}`;
+
+            prevBtn.disabled = idx === 0;
+
+            if (stageData.isRomantic) {
+                nebulaBg.classList.add('romantic-mode');
+                slider.classList.add('romantic-slider');
+                infoCard.className = 'glass-panel-romantic w-full max-w-2xl rounded-3xl p-4 sm:px-6 sm:py-4 text-center transition-all duration-500 pointer-events-auto';
+                navBar.className = 'glass-panel-romantic w-full max-w-2xl rounded-2xl p-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-4 pointer-events-auto';
+                scaleReadoutBox.className = 'glass-panel-romantic px-3.5 py-1.5 sm:py-2 rounded-2xl text-right transition-all duration-500';
+                stageDot.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 animate-ping shrink-0';
+                scaleValue.className = 'font-mono-tech text-xs sm:text-sm font-bold text-rose-300';
+                entityTitle.className = 'font-romantic text-xl sm:text-3xl font-bold tracking-wide text-rose-200';
+                ratioBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-rose-500/25 text-rose-200 border border-rose-400/40';
+                nextBtn.className = 'px-3.5 py-2 sm:px-5 sm:py-2 rounded-xl bg-rose-500 hover:bg-rose-400 active:scale-95 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-rose-500/35 transition shrink-0';
+                nextBtnLabel.textContent = 'Repetir';
+                hintText.textContent = 'Tocá "Repetir" para volver a recorrer toda la escala desde el principio';
+            } else {
+                nebulaBg.classList.remove('romantic-mode');
+                slider.classList.remove('romantic-slider');
+                infoCard.className = 'glass-panel w-full max-w-2xl rounded-3xl p-4 sm:px-6 sm:py-4 text-center transition-all duration-500 pointer-events-auto';
+                navBar.className = 'glass-panel w-full max-w-2xl rounded-2xl p-2 sm:px-4 sm:py-2.5 flex items-center justify-between gap-2.5 sm:gap-4 pointer-events-auto';
+                scaleReadoutBox.className = 'glass-panel px-3.5 py-1.5 sm:py-2 rounded-2xl text-right transition-all duration-500';
+                stageDot.className = 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse shrink-0';
+                scaleValue.className = 'font-mono-tech text-xs sm:text-sm font-bold text-sky-300';
+                entityTitle.className = 'text-lg sm:text-2xl font-bold tracking-tight text-white';
+                ratioBadge.className = 'inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs font-semibold bg-sky-500/20 text-sky-200 border border-sky-400/35';
+                nextBtn.className = 'px-3.5 py-2 sm:px-5 sm:py-2 rounded-xl bg-sky-500 hover:bg-sky-400 active:scale-95 text-slate-950 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-sky-500/30 transition shrink-0';
+                nextBtnLabel.textContent = idx === maxIndex - 1 ? 'Continuar...' : 'Siguiente';
+                hintText.textContent = 'Cada paso aumenta la escala y conserva la referencia anterior a la izquierda';
+            }
+        }
+
+        /**
+         * Dibuja cada entidad cósmica con estética detallada en Canvas 2D a cualquier radio real
+         */
+        function drawEntityGraphic(ctx, id, cx, cy, r, timeSec) {
+            if (r < 0.4) return;
+            ctx.save();
+            ctx.translate(cx, cy);
+
+            switch (id) {
+                case 'sand': {
+                    const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+                    grad.addColorStop(0, '#fef3c7');
+                    grad.addColorStop(0.5, '#f59e0b');
+                    grad.addColorStop(1, '#78350f');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, r, r * 0.84, -0.3, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (r > 12) {
+                        ctx.fillStyle = 'rgba(255,255,255,0.35)';
+                        ctx.beginPath();
+                        ctx.ellipse(-r * 0.32, -r * 0.25, r * 0.22, r * 0.12, -0.4, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    break;
+                }
+                case 'human': {
+                    const grad = ctx.createLinearGradient(0, -r, 0, r);
+                    grad.addColorStop(0, '#bae6fd');
+                    grad.addColorStop(0.5, '#38bdf8');
+                    grad.addColorStop(1, '#0284c7');
+                    ctx.fillStyle = grad;
+                    // Cabeza
+                    const headR = r * 0.16;
+                    ctx.beginPath();
+                    ctx.arc(0, -r + headR, headR, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Torso y extremidades estilizadas
+                    ctx.beginPath();
+                    ctx.roundRect(-r * 0.24, -r + headR * 2.2, r * 0.48, r * 0.72, r * 0.12);
+                    ctx.fill();
+                    // Piernas
+                    ctx.beginPath();
+                    ctx.roundRect(-r * 0.2, -r * 0.05, r * 0.16, r * 1.05, r * 0.07);
+                    ctx.roundRect(r * 0.04, -r * 0.05, r * 0.16, r * 1.05, r * 0.07);
+                    ctx.fill();
+                    break;
+                }
+                case 'everest': {
+                    // Montaña piramidal con nieve
+                    ctx.beginPath();
+                    ctx.moveTo(-r * 1.15, r * 0.75);
+                    ctx.lineTo(0, -r * 0.85);
+                    ctx.lineTo(r * 1.15, r * 0.75);
+                    ctx.closePath();
+                    const mGrad = ctx.createLinearGradient(-r, -r, r, r);
+                    mGrad.addColorStop(0, '#cbd5e1');
+                    mGrad.addColorStop(0.5, '#475569');
+                    mGrad.addColorStop(1, '#1e293b');
+                    ctx.fillStyle = mGrad;
+                    ctx.fill();
+
+                    // Cumbre nevada
+                    ctx.beginPath();
+                    ctx.moveTo(0, -r * 0.85);
+                    ctx.lineTo(-r * 0.34, -r * 0.3);
+                    ctx.lineTo(-r * 0.12, -r * 0.38);
+                    ctx.lineTo(0, -r * 0.24);
+                    ctx.lineTo(r * 0.15, -r * 0.38);
+                    ctx.lineTo(r * 0.34, -r * 0.3);
+                    ctx.closePath();
+                    ctx.fillStyle = '#f8fafc';
+                    ctx.fill();
+                    break;
+                }
+                case 'moon': {
+                    const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+                    grad.addColorStop(0, '#f8fafc');
+                    grad.addColorStop(0.65, '#94a3b8');
+                    grad.addColorStop(1, '#334155');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r, 0, Math.PI * 2);
+                    ctx.fill();
+                    if (r > 10) {
+                        ctx.fillStyle = 'rgba(51,65,85,0.35)';
+                        ctx.beginPath();
+                        ctx.arc(-r * 0.25, -r * 0.15, r * 0.22, 0, Math.PI * 2);
+                        ctx.arc(r * 0.3, r * 0.2, r * 0.18, 0, Math.PI * 2);
+                        ctx.arc(r * 0.1, -r * 0.35, r * 0.12, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                    break;
+                }
+                case 'earth': {
+                    // Atmósfera
+                    if (r > 8) {
+                        ctx.beginPath();
+                        ctx.arc(0, 0, r * 1.07, 0, Math.PI * 2);
+                        ctx.fillStyle = 'rgba(56, 189, 248, 0.22)';
+                        ctx.fill();
+                    }
+                    const grad = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+                    grad.addColorStop(0, '#38bdf8');
+                    grad.addColorStop(0.6, '#0284c7');
+                    grad.addColorStop(1, '#0f172a');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (r > 8) {
+                        ctx.save();
+                        ctx.beginPath();
+                        ctx.arc(0, 0, r, 0, Math.PI * 2);
+                        ctx.clip();
+                        ctx.fillStyle = '#34d399';
+                        ctx.beginPath();
+                        ctx.ellipse(-r * 0.28, -r * 0.1, r * 0.32, r * 0.45, 0.3, 0, Math.PI * 2);
+                        ctx.ellipse(r * 0.34, r * 0.15, r * 0.28, r * 0.38, -0.2, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                    break;
+                }
+                case 'jupiter': {
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r, 0, Math.PI * 2);
+                    ctx.clip();
+                    ctx.fillStyle = '#e7c697';
+                    ctx.fillRect(-r, -r, r * 2, r * 2);
+                    // Bandas atmosféricas
+                    const bands = [
+                        { y: -0.65, h: 0.18, c: '#b45309' },
+                        { y: -0.32, h: 0.24, c: '#d97706' },
+                        { y: 0.05, h: 0.22, c: '#9a3412' },
+                        { y: 0.42, h: 0.18, c: '#b45309' }
+                    ];
+                    bands.forEach(b => {
+                        ctx.fillStyle = b.c;
+                        ctx.globalAlpha = 0.72;
+                        ctx.fillRect(-r, r * b.y, r * 2, r * b.h);
+                    });
+                    ctx.globalAlpha = 1;
+                    // Gran Mancha Roja
+                    ctx.fillStyle = '#dc2626';
+                    ctx.beginPath();
+                    ctx.ellipse(r * 0.32, r * 0.24, r * 0.22, r * 0.13, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Sombra esférica
+                    const shade = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.2, 0, 0, r);
+                    shade.addColorStop(0, 'transparent');
+                    shade.addColorStop(1, 'rgba(10, 5, 0, 0.75)');
+                    ctx.fillStyle = shade;
+                    ctx.fillRect(-r, -r, r * 2, r * 2);
+                    ctx.restore();
+                    break;
+                }
+                case 'moon_dist': {
+                    // Trayectoria orbital entre Tierra (-r) y Luna (+r)
+                    ctx.strokeStyle = 'rgba(125, 211, 252, 0.5)';
+                    ctx.lineWidth = 1.5;
+                    ctx.setLineDash([5, 5]);
+                    ctx.beginPath();
+                    ctx.moveTo(-r, 0);
+                    ctx.lineTo(r, 0);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    // Tierra en el extremo izquierdo del tramo
+                    const earthR = Math.max(4.5, r * (12742 / 384400) * 2);
+                    drawEntityGraphic(ctx, 'earth', -r, 0, earthR, timeSec);
+                    // Luna en el extremo derecho
+                    const moonR = Math.max(2.5, earthR * 0.27);
+                    drawEntityGraphic(ctx, 'moon', r, 0, moonR, timeSec);
+
+                    if (r > 45) {
+                        ctx.fillStyle = '#bae6fd';
+                        ctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('Tierra', -r, earthR + 15);
+                        ctx.fillText('Luna', r, moonR + 15);
+                    }
+                    break;
+                }
+                case 'sun': {
+                    // Corona solar
+                    const corona = ctx.createRadialGradient(0, 0, r * 0.7, 0, 0, r * 1.35);
+                    corona.addColorStop(0, 'rgba(251, 146, 60, 0.45)');
+                    corona.addColorStop(1, 'transparent');
+                    ctx.fillStyle = corona;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 1.35, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.1, 0, 0, r);
+                    grad.addColorStop(0, '#fef9c3');
+                    grad.addColorStop(0.45, '#fb923c');
+                    grad.addColorStop(0.9, '#ea580c');
+                    grad.addColorStop(1, '#9a3412');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r, 0, Math.PI * 2);
+                    ctx.fill();
+                    break;
+                }
+                case 'uy_scuti': {
+                    const corona = ctx.createRadialGradient(0, 0, r * 0.75, 0, 0, r * 1.35);
+                    corona.addColorStop(0, 'rgba(239, 68, 68, 0.42)');
+                    corona.addColorStop(1, 'transparent');
+                    ctx.fillStyle = corona;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 1.35, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    const grad = ctx.createRadialGradient(-r * 0.2, -r * 0.2, r * 0.1, 0, 0, r);
+                    grad.addColorStop(0, '#fef08a');
+                    grad.addColorStop(0.35, '#f97316');
+                    grad.addColorStop(0.75, '#dc2626');
+                    grad.addColorStop(1, '#7f1d1d');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r, 0, Math.PI * 2);
+                    ctx.fill();
+                    break;
+                }
+                case 'ton618': {
+                    // Disco de acreción inclinado
+                    ctx.save();
+                    ctx.rotate(-0.26);
+                    const diskGrad = ctx.createRadialGradient(0, 0, r * 0.35, 0, 0, r * 1.35);
+                    diskGrad.addColorStop(0, '#fef9c3');
+                    diskGrad.addColorStop(0.35, '#f59e0b');
+                    diskGrad.addColorStop(0.75, 'rgba(180, 83, 9, 0.5)');
+                    diskGrad.addColorStop(1, 'transparent');
+                    ctx.fillStyle = diskGrad;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, r * 1.35, r * 0.34, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    // Anillo gravitacional y horizonte de eventos
+                    ctx.strokeStyle = '#fde047';
+                    ctx.lineWidth = Math.max(1.5, r * 0.04);
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.52, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#020205';
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r * 0.45, 0, Math.PI * 2);
+                    ctx.fill();
+                    break;
+                }
+                case 'orion_nebula': {
+                    const g1 = ctx.createRadialGradient(-r * 0.15, -r * 0.1, r * 0.05, 0, 0, r);
+                    g1.addColorStop(0, 'rgba(240, 171, 252, 0.85)');
+                    g1.addColorStop(0.45, 'rgba(192, 38, 211, 0.48)');
+                    g1.addColorStop(1, 'transparent');
+                    ctx.fillStyle = g1;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    const g2 = ctx.createRadialGradient(r * 0.22, r * 0.18, r * 0.05, r * 0.15, r * 0.1, r * 0.85);
+                    g2.addColorStop(0, 'rgba(103, 232, 249, 0.78)');
+                    g2.addColorStop(0.5, 'rgba(2, 132, 199, 0.38)');
+                    g2.addColorStop(1, 'transparent');
+                    ctx.fillStyle = g2;
+                    ctx.beginPath();
+                    ctx.arc(r * 0.15, r * 0.1, r * 0.85, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (r > 12) {
+                        ctx.fillStyle = '#ffffff';
+                        [[0,0], [0.12,-0.08], [-0.1,0.1], [0.08,0.12]].forEach(([dx, dy]) => {
+                            ctx.beginPath();
+                            ctx.arc(r * dx, r * dy, Math.max(1.2, r * 0.025), 0, Math.PI * 2);
+                            ctx.fill();
+                        });
+                    }
+                    break;
+                }
+                case 'milky_way': {
+                    ctx.rotate(timeSec * 0.12);
+                    const core = ctx.createRadialGradient(0, 0, 0, 0, 0, r);
+                    core.addColorStop(0, '#ffffff');
+                    core.addColorStop(0.18, '#fef08a');
+                    core.addColorStop(0.55, 'rgba(129, 140, 248, 0.42)');
+                    core.addColorStop(1, 'transparent');
+                    ctx.fillStyle = core;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Brazos espirales
+                    ctx.lineCap = 'round';
+                    for (let arm = 0; arm < 2; arm++) {
+                        ctx.save();
+                        ctx.rotate(arm * Math.PI);
+                        ctx.strokeStyle = 'rgba(196, 181, 253, 0.75)';
+                        ctx.lineWidth = Math.max(1.5, r * 0.085);
+                        ctx.beginPath();
+                        for (let t = 0.2; t < 3.4; t += 0.15) {
+                            const rad = (t / 3.5) * r * 0.92;
+                            const px = Math.cos(t * 1.45) * rad;
+                            const py = Math.sin(t * 1.45) * rad;
+                            if (t === 0.2) ctx.moveTo(px, py);
+                            else ctx.lineTo(px, py);
+                        }
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                    break;
+                }
+                case 'ic1101': {
+                    ctx.rotate(-0.24);
+                    const grad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r);
+                    grad.addColorStop(0, '#ffffff');
+                    grad.addColorStop(0.2, '#fef08a');
+                    grad.addColorStop(0.55, 'rgba(245, 158, 11, 0.5)');
+                    grad.addColorStop(1, 'transparent');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, r * 1.15, r * 0.68, 0, 0, Math.PI * 2);
+                    ctx.fill();
+                    break;
+                }
+                case 'observable_universe': {
+                    const grad = ctx.createRadialGradient(0, 0, r * 0.1, 0, 0, r);
+                    grad.addColorStop(0, '#3730a3');
+                    grad.addColorStop(0.55, '#1e1b4b');
+                    grad.addColorStop(0.9, '#0f172a');
+                    grad.addColorStop(1, 'rgba(56, 189, 248, 0.75)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.strokeStyle = 'rgba(165, 180, 252, 0.75)';
+                    ctx.lineWidth = 1.8;
+                    ctx.stroke();
+
+                    // Red cósmica interna
+                    if (r > 18) {
+                        ctx.strokeStyle = 'rgba(224, 231, 255, 0.35)';
+                        ctx.lineWidth = 1;
+                        for (let k = 0; k < 6; k++) {
+                            const a1 = (k / 6) * Math.PI * 2;
+                            const a2 = a1 + 2.2;
+                            ctx.beginPath();
+                            ctx.moveTo(Math.cos(a1) * r * 0.85, Math.sin(a1) * r * 0.85);
+                            ctx.quadraticCurveTo(0, 0, Math.cos(a2) * r * 0.85, Math.sin(a2) * r * 0.85);
+                            ctx.stroke();
+                        }
+                    }
+                    break;
+                }
+            }
+
+            ctx.restore();
+        }
+
+        /**
+         * Renderiza el escenario proporcional completo en cada fotograma:
+         * - Interpola la escala logarítmica en metros (`log10(meters)`)
+         * - Muestra el objeto actual en el centro-derecha y el objeto anterior a la izquierda a su tamaño real proporcional
+         */
+        function renderProportionalStage(progress, timeSec) {
+            updateHUD(progress);
+
+            const w = scaleCanvas.width = window.innerWidth;
+            const h = scaleCanvas.height = window.innerHeight;
+            sctx.clearRect(0, 0, w, h);
+
+            if (progress >= maxIndex - 0.02) return;
+
+            const idx = Math.min(maxIndex - 1, Math.floor(progress));
+            const frac = progress - idx;
+            const ease = frac * frac * (3 - 2 * frac);
+
+            const currStage = STAGES[idx];
+            const nextStage = STAGES[Math.min(maxIndex - 1, idx + 1)];
+
+            // Escala logarítmica interpolada suavemente entre etapa actual y siguiente
+            const logA = Math.log10(currStage.meters);
+            const logB = Math.log10(nextStage.meters);
+            const activeLogMeters = logA + (logB - logA) * ease;
+            const activeTargetMeters = Math.pow(10, activeLogMeters);
+
+            // Radio base en píxeles para el objeto protagonista de la escala actual
+            const isMobile = w < 640;
+            const baseHeroRadius = isMobile ? Math.min(w * 0.25, h * 0.17) : Math.min(w * 0.21, h * 0.23);
+            const pixelsPerMeter = baseHeroRadius / activeTargetMeters;
+
+            const centerY = isMobile ? h * 0.42 : h * 0.45;
+            const heroX = idx === 0 && frac < 0.1 ? w * 0.5 : (isMobile ? w * 0.62 : w * 0.60);
+            const prevX = isMobile ? w * 0.20 : w * 0.24;
+
+            // 1. Dibujar el objeto ANTERIOR a la izquierda a su escala proporcional real (si idx >= 1)
+            const refStageIndex = frac > 0.5 ? idx : idx - 1;
+            if (refStageIndex >= 0) {
+                const refStage = STAGES[refStageIndex];
+                const trueRefRadius = refStage.meters * pixelsPerMeter;
+                const displayRefRadius = Math.max(3.5, trueRefRadius);
+
+                // Posición horizontal dinámica al alejarse
+                const refPosX = prevX;
+
+                // Halo indicador cuando la diferencia de escala es gigantesca
+                sctx.save();
+                sctx.strokeStyle = 'rgba(56, 189, 248, 0.45)';
+                sctx.lineWidth = 1.2;
+                sctx.setLineDash([3, 3]);
+                sctx.beginPath();
+                sctx.arc(refPosX, centerY, Math.max(12, displayRefRadius + 6), 0, Math.PI * 2);
+                sctx.stroke();
+                sctx.restore();
+
+                // Dibujar el objeto anterior a su escala real
+                drawEntityGraphic(sctx, refStage.id, refPosX, centerY, displayRefRadius, timeSec);
+
+                // Línea de cota y etiqueta clara del objeto anterior
+                const labelY = centerY + Math.max(22, displayRefRadius + 16);
+                sctx.save();
+                sctx.strokeStyle = 'rgba(148, 163, 184, 0.5)';
+                sctx.lineWidth = 1;
+                sctx.beginPath();
+                sctx.moveTo(refPosX, centerY + Math.max(12, displayRefRadius + 6));
+                sctx.lineTo(refPosX, labelY - 4);
+                sctx.stroke();
+
+                sctx.fillStyle = '#e2e8f0';
+                sctx.font = '600 11px "Plus Jakarta Sans", sans-serif';
+                sctx.textAlign = 'center';
+                sctx.fillText(refStage.title, refPosX, labelY + 10);
+
+                sctx.fillStyle = '#7dd3fc';
+                sctx.font = '400 10px "Space Mono", monospace';
+                sctx.fillText(refStage.scaleText, refPosX, labelY + 23);
+                sctx.restore();
+            }
+
+            // 2. Dibujar el objeto ACTUAL protagonista
+            const mainStageIndex = frac > 0.5 ? Math.min(maxIndex - 1, idx + 1) : idx;
+            const mainStage = STAGES[mainStageIndex];
+            const mainRadius = Math.min(baseHeroRadius * 1.15, Math.max(18, mainStage.meters * pixelsPerMeter));
+            const mainPosX = mainStageIndex === 0 ? w * 0.5 : heroX;
+
+            drawEntityGraphic(sctx, mainStage.id, mainPosX, centerY, mainRadius, timeSec);
+
+            // Etiqueta y barra de medida bajo el objeto protagonista
+            const mainLabelY = centerY + mainRadius + 22;
+            sctx.save();
+            // Barra de diámetro calibrada
+            sctx.strokeStyle = 'rgba(56, 189, 248, 0.65)';
+            sctx.lineWidth = 1.5;
+            sctx.beginPath();
+            sctx.moveTo(mainPosX - mainRadius, centerY + mainRadius + 10);
+            sctx.lineTo(mainPosX + mainRadius, centerY + mainRadius + 10);
+            // Marcas laterales
+            sctx.moveTo(mainPosX - mainRadius, centerY + mainRadius + 6);
+            sctx.lineTo(mainPosX - mainRadius, centerY + mainRadius + 14);
+            sctx.moveTo(mainPosX + mainRadius, centerY + mainRadius + 6);
+            sctx.lineTo(mainPosX + mainRadius, centerY + mainRadius + 14);
+            sctx.stroke();
+
+            sctx.fillStyle = '#f8fafc';
+            sctx.font = '700 12px "Plus Jakarta Sans", sans-serif';
+            sctx.textAlign = 'center';
+            sctx.fillText(`${mainStage.title} (${mainStage.scaleText})`, mainPosX, mainLabelY + 12);
+            sctx.restore();
+        }
+
+        // Navegación
+        function goToStep(step) {
+            targetProgress = Math.max(0, Math.min(maxIndex, step));
+            slider.value = targetProgress;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            const currentStep = Math.round(targetProgress);
+            if (currentStep >= maxIndex) {
+                goToStep(0);
+            } else {
+                goToStep(currentStep + 1);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            const currentStep = Math.round(targetProgress);
+            goToStep(currentStep - 1);
+        });
+
+        slider.addEventListener('input', (e) => {
+            targetProgress = parseFloat(e.target.value);
+        });
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowUp' || e.key === ' ') {
+                e.preventDefault();
+                const currentStep = Math.round(targetProgress);
+                if (currentStep < maxIndex) goToStep(currentStep + 1);
+            } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+                e.preventDefault();
+                const currentStep = Math.round(targetProgress);
+                if (currentStep > 0) goToStep(currentStep - 1);
+            }
+        });
+
+        let wheelTimeout;
+        window.addEventListener('wheel', (e) => {
+            const delta = e.deltaY || e.deltaX;
+            targetProgress = Math.max(0, Math.min(maxIndex, targetProgress + delta * 0.0018));
+            slider.value = targetProgress;
+
+            clearTimeout(wheelTimeout);
+            wheelTimeout = setTimeout(() => {
+                goToStep(Math.round(targetProgress));
+            }, 220);
+        }, { passive: true });
+
+        // Gestos táctiles (Swipe y Pinch)
+        let touchStartY = 0;
+        let touchStartX = 0;
+        let touchStartProgress = 0;
+        let initialPinchDist = 0;
+
+        window.addEventListener('touchstart', (e) => {
+            if (e.target.closest('input, button')) return;
+            if (e.touches.length === 2) {
+                initialPinchDist = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+                touchStartProgress = targetProgress;
+            } else if (e.touches.length === 1) {
+                touchStartY = e.touches[0].clientY;
+                touchStartX = e.touches[0].clientX;
+                touchStartProgress = targetProgress;
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchmove', (e) => {
+            if (e.target.closest('input, button')) return;
+            if (e.touches.length === 2 && initialPinchDist > 0) {
+                const currentDist = Math.hypot(
+                    e.touches[0].clientX - e.touches[1].clientX,
+                    e.touches[0].clientY - e.touches[1].clientY
+                );
+                // Pellizcar hacia adentro (achicar) aleja la cámara en el universo
+                const pinchDelta = (initialPinchDist - currentDist) * 0.012;
+                targetProgress = Math.max(0, Math.min(maxIndex, touchStartProgress + pinchDelta));
+                slider.value = targetProgress;
+            } else if (e.touches.length === 1) {
+                const dy = touchStartY - e.touches[0].clientY;
+                const dx = touchStartX - e.touches[0].clientX;
+                const primaryDelta = Math.abs(dy) > Math.abs(dx) ? dy : dx;
+                targetProgress = Math.max(0, Math.min(maxIndex, touchStartProgress + primaryDelta * 0.0065));
+                slider.value = targetProgress;
+            }
+        }, { passive: true });
+
+        window.addEventListener('touchend', (e) => {
+            if (e.target.closest('input, button')) return;
+            initialPinchDist = 0;
+            goToStep(Math.round(targetProgress));
+        });
+
+        /**
+         * Sintetizador Ambiental Espacial Opcional (Web Audio API - cero archivos externos)
+         */
+        let audioCtx = null;
+        let isAudioPlaying = false;
+        let masterGain = null;
+
+        const audioToggleBtn = document.getElementById('audioToggleBtn');
+        const audioIconOff = document.getElementById('audioIconOff');
+        const audioIconOn = document.getElementById('audioIconOn');
+
+        function toggleAmbientAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContextClass();
+                masterGain = audioCtx.createGain();
+                masterGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                masterGain.connect(audioCtx.destination);
+
+                // Acorde etéreo cálido (Do mayor 9na en frecuencias graves suaves)
+                const freqs = [130.81, 196.00, 246.94, 293.66];
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const oscGain = audioCtx.createGain();
+                    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+                    osc.frequency.setValueAtTime(f, audioCtx.currentTime);
+                    oscGain.gain.setValueAtTime(0.035 / (idx + 1), audioCtx.currentTime);
+                    osc.connect(oscGain);
+                    oscGain.connect(masterGain);
+                    osc.start();
+                });
+            }
+
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            isAudioPlaying = !isAudioPlaying;
+            if (isAudioPlaying) {
+                masterGain.gain.exponentialRampToValueAtTime(0.35, audioCtx.currentTime + 1.2);
+                audioIconOff.classList.add('hidden');
+                audioIconOn.classList.remove('hidden');
+            } else {
+                masterGain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
+                audioIconOn.classList.add('hidden');
+                audioIconOff.classList.remove('hidden');
+            }
+        }
+
+        audioToggleBtn.addEventListener('click', toggleAmbientAudio);
+
+        /**
+         * Campo estelar y partículas románticas flotantes en Canvas
+         */
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        let floatingHearts = [];
+        let width = 0;
+        let height = 0;
+
+        function initParticles() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+            const starCount = Math.min(260, Math.floor((width * height) / 5000));
+            stars = Array.from({ length: starCount }, () => ({
+                x: (Math.random() - 0.5) * width * 2,
+                y: (Math.random() - 0.5) * height * 2,
+                z: Math.random() * 1000 + 1,
+                size: Math.random() * 1.9 + 0.4,
+                twinkle: Math.random() * Math.PI * 2,
+                hue: Math.random() > 0.78 ? 200 : (Math.random() > 0.85 ? 45 : 220)
+            }));
+
+            floatingHearts = Array.from({ length: 24 }, () => ({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                size: Math.random() * 7 + 4,
+                speedY: Math.random() * 0.6 + 0.25,
+                drift: Math.random() * Math.PI * 2,
+                opacity: Math.random() * 0.45 + 0.15
+            }));
+        }
+
+        window.addEventListener('resize', initParticles);
+
+        function drawMiniHeart(x, y, size, alpha) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.beginPath();
+            const topCurveHeight = size * 0.3;
+            ctx.moveTo(0, topCurveHeight);
+            ctx.bezierCurveTo(0, 0, -size / 2, 0, -size / 2, topCurveHeight);
+            ctx.bezierCurveTo(-size / 2, (size + topCurveHeight) / 2, 0, (size + topCurveHeight) / 1.3, 0, size);
+            ctx.bezierCurveTo(0, (size + topCurveHeight) / 1.3, size / 2, (size + topCurveHeight) / 2, size / 2, topCurveHeight);
+            ctx.bezierCurveTo(size / 2, 0, 0, 0, 0, topCurveHeight);
+            ctx.closePath();
+            ctx.fillStyle = `rgba(251, 113, 133, ${alpha})`;
+            ctx.fill();
+            ctx.restore();
+        }
+
+        let lastProgressForStars = 0;
+
+        function animateLoop(timestamp) {
+            const timeSec = (timestamp || 0) * 0.001;
+            currentProgress += (targetProgress - currentProgress) * 0.1;
+            if (Math.abs(targetProgress - currentProgress) < 0.0005) {
+                currentProgress = targetProgress;
+            }
+
+            renderProportionalStage(currentProgress, timeSec);
+
+            const zoomDelta = (currentProgress - lastProgressForStars) * 145;
+            lastProgressForStars = currentProgress;
+
+            ctx.clearRect(0, 0, width, height);
+            const cx = width / 2;
+            const cy = height / 2;
+            const loveFactor = Math.max(0, Math.min(1, (currentProgress - (maxIndex - 0.6)) / 0.6));
+
+            // Dibujar estrellas con parallax y titileo
+            for (let i = 0; i < stars.length; i++) {
+                const s = stars[i];
+                s.z += zoomDelta + 0.16;
+                s.twinkle += 0.03;
+
+                if (s.z <= 1) s.z += 1000;
+                if (s.z > 1000) s.z -= 1000;
+
+                const perspective = 320 / s.z;
+                const sx = cx + s.x * perspective;
+                const sy = cy + s.y * perspective;
+
+                if (sx < 0 || sx > width || sy < 0 || sy > height) continue;
+
+                const twinkleAlpha = 0.72 + Math.sin(s.twinkle) * 0.28;
+                const alpha = Math.min(1, (1000 - s.z) / 580) * twinkleAlpha;
+                const radius = Math.max(0.45, s.size * perspective * 1.45);
+
+                ctx.beginPath();
+                ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+                if (loveFactor > 0.3) {
+                    ctx.fillStyle = `hsla(345, 92%, 84%, ${alpha})`;
+                } else {
+                    ctx.fillStyle = `hsla(${s.hue}, 82%, 90%, ${alpha})`;
+                }
+                ctx.fill();
+            }
+
+            // Lluvia ascendente sutil de destellos y corazones en la etapa final
+            if (loveFactor > 0.05) {
+                for (let j = 0; j < floatingHearts.length; j++) {
+                    const h = floatingHearts[j];
+                    h.y -= h.speedY;
+                    h.drift += 0.02;
+                    h.x += Math.sin(h.drift) * 0.35;
+
+                    if (h.y < -20) {
+                        h.y = height + 20;
+                        h.x = Math.random() * width;
+                    }
+                    drawMiniHeart(h.x, h.y, h.size, h.opacity * loveFactor);
+                }
+            }
+
+            requestAnimationFrame(animateLoop);
+        }
+
+        window.onload = function () {
+            initParticles();
+            renderProportionalStage(0, 0);
+            requestAnimationFrame(animateLoop);
+        };
+    </script>
+</body>
+</html>
